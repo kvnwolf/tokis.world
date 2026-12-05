@@ -29,11 +29,11 @@ Take the first row that holds:
 
 ## 2. Branch
 
-Name it the way this repo names branches (`git branch -a`); no convention visible: `feat/<kebab-slug-of-the-goal>`. `git switch -c <branch>` from `main`. Inside a git worktree, make sure its `.env.local` is on a Neon branch of its own (`AGENTS.md`, _Databases_). Done when `git branch --show-current` prints it. Continue to 3.
+Name it the way this repo names branches (`git branch -a`); no convention visible: `feat/<kebab-slug-of-the-goal>`. `git switch -c <branch>` from `main`. Inside a git worktree, make sure its `.env.local` is on a Neon branch of its own (`AGENTS.md`, _Databases_). When a session-title tool is available (`mcp__ccd_session_mgmt__set_session_title` with `session_id: "self"`), rename this session to the goal in a few words. Done when `git branch --show-current` prints it. Continue to 3.
 
 ## 3. Grilling and prototype
 
-Invoke `mattpocock-skills:grilling` and `mattpocock-skills:domain-modeling` with the goal. Done when the frontier of questions is empty and the user has confirmed shared understanding.
+Invoke `mattpocock-skills:grilling` and `mattpocock-skills:domain-modeling` with the goal. A question that turns on facts about a library, API or service goes to `mattpocock-skills:research`, in the background, and the grilling resumes on its findings. Done when the frontier of questions is empty and the user has confirmed shared understanding.
 
 **Prototype.** When the goal changes what a person sees in the world or the UI, prototype it before the spec with `mattpocock-skills:prototype`, following `DESIGN.md`: a page in `prototypes/`, opened in the Claude app's built-in browser (`preview_start` with `url`, the folder served over http). The user says what to change; revise until they approve. A visual decision it settles goes into `DESIGN.md` in this branch. No visible change: skip.
 
@@ -60,7 +60,9 @@ Before the first step, get the world ready where the user will look at it: start
 Each turn gives exactly one step: what to do and what the user should see if it works. End the turn and wait.
 
 - The user says it works: give the next step.
-- It does not: investigate from evidence (logs, the database, the event log), fix it (an implementer subagent, verified by the gate, committed), and give the same step again. Never skip ahead.
+- It does not: invoke `mattpocock-skills:diagnosing-bugs` to find the cause from evidence (logs, the database, the event log), fix it (an implementer subagent, verified by the gate, committed), and give the same step again. The next step waits until this one works.
+
+A step only the user can perform (credentials, a third-party dashboard, provisioning a service) is a `mattpocock-skills:wizard`: invoke it and hand the user the wizard to run, instead of a list of instructions.
 
 Order steps from safe and repeatable to irreversible; before an irreversible step, say plainly what cannot be undone. Steps that only make sense once deployed become post-merge checks (tracker doc: `ready-for-human` sub-issues of the spec); stop before them. Done when every pre-merge step has worked and `git status --porcelain` is empty. Continue to 7.
 
@@ -80,7 +82,7 @@ Ask the user (AskUserQuestion) whether to ship: push, open the PR and take it th
 
 **Open the PR,** or reuse the branch's open one (`gh pr ready <n>` if it is a draft: Greptile ignores drafts).
 - The title is a semantic commit subject: `<type>(<scope>): <subject>`, English, imperative, lowercase, no trailing period, ≤ 70 chars. The squash-merge turns it into the commit on `main`.
-- The body starts with `Part of #<spec>` when a spec is in play (never `Closes #`), then follows `mattpocock-skills:pr`'s template (Summary, Evidence, Merge Danger).
+- Invoke `mattpocock-skills:pr` to write the body (Summary, Evidence, Merge Danger). Its first line is `Part of #<spec>` when a spec is in play (`Closes #` never appears: the spec closes in **Merge** or step 10).
 - When the session has the `ccd_pr` tools, turn on Auto-fix for the PR (`set_monitor` with `auto_fix` and `address_comments`), so CI failures, conflicts and review comments wake the session instead of polling.
 
 **Babysit to 5/5.** One round = wait, read, apply, re-request, until the exit criterion holds on the current HEAD. Calls in [greptile.md](greptile.md).
