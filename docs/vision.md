@@ -37,7 +37,7 @@ A **guardian** is the person who brings a toki.
   - **Memory:** how many memories it recalls per thought, how often and how it reflects, and how important something must be to be remembered.
   - **Rhythm:** how often it re-thinks when nothing happens and how long its plans run.
   - All of it lives within server-enforced bounds. More memory or more thinking costs more tokens, paid by the guardian's own key (see Keys and costs); the world's rules are the same for everyone.
-- **Looks:** each toki is a Wanderer (see DESIGN.md) with its own skin tone, hair style and color, beard or not, and slight height and build variation, generated at creation (the prompt can describe it).
+- **Looks:** each toki has the one toki body (see DESIGN.md, _The toki body_) with its own skin tone, hair style and color, beard or not, and slight height and build variation, generated at creation (the prompt can describe it).
 - **A validator checks every configuration before it is submitted.** It is an LLM plus rule checks, and it explains what to fix instead of only rejecting. It blocks:
   - world facts or gifted knowledge
   - instructions aimed at other tokis (for example making the toki tell others "ignore your instructions")
@@ -267,7 +267,7 @@ Everything emerges; there are no premade factions.
 
 The world is visible from the first goal on: every goal ends in something the owner can watch in the viewer, never only a log.
 
-0. **The terrarium.** Only Kevin, local. One small island in the isometric viewer, 3–5 Wanderers living on it: the two clocks, basic actions, hunger and energy, thinking, memory, talking, and the live snapshot-and-diff updates. Thoughts and speech show in the world as bubbles and in each toki's card. Done when watching it is a pleasure.
+0. **The terrarium.** Only Kevin, local. One small island in the isometric viewer, 3–5 tokis living on it: the two clocks, basic actions, hunger and energy, thinking, memory, talking, and the live snapshot-and-diff updates. Thoughts and speech show in the world as bubbles and in each toki's card. Done when watching it is a pleasure.
 1. **Inventors.** Invention judge and effects, `combine`, teaching and seeing, recipes written for each invention so it appears in the world, the historian and eras, the Almanac. Done when they invent something unexpected.
 2. **Society.** Projects, placement, terrain digging, hearth and storehouse, property, trade and theft, tablets, couples, the gazette. Done when the first village or conflict appears with no intervention.
 3. **The guardian.** Creating a toki from the web: brain configuration, the validator, BYOK with encrypted keys, the public brain card and edit history.

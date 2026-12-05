@@ -127,15 +127,15 @@ Upgrades of an existing object keep its footprint and doorway.
 Era accent: <color>. Signature material: <material>. Era notes: <historian's descriptor>.
 ```
 
-### Wanderers
+### The toki body
 
-Tokis are **Wanderers**, chosen from five prototyped races (round "Dumplings", otter folk, mushroom folk and tortoise folk were the others).
+Tokis are stylized humans, a design chosen from five prototyped options (rounder humans, otter folk, mushroom folk and tortoise folk were the others). There is one toki body; individuals differ only by the traits below.
 
 - **Proportions:** stylized humans about 2.5 heads tall, with a neck, longer legs and visible arms with hands. Proportions never change between individuals.
 - **Face:** oval ink eyes with a white highlight, brows, a small nose bump, a small smile, blush on the cheeks. Stylized and warm, never uncanny.
 - **Individuality:** skin tone (5), hair color (5), hair style (crop, swaying ponytail, curls, bob, topknot), an optional full beard, sash color, and height (0.93–1.07) and build (0.92–1.1) variation. All are generated at creation.
 - **Pivots:** `body`, `head`, `eyes`, `armL/R` and `legL/R`, always present. Hair can carry its own swaying pivot.
-- **Template:** the race is a data template (`RACES.wanderer`), and `makeRaceRecipe(race, traits)` expands it into plain recipe JSON.
+- **Template:** the race is a data template (`RACES.toki`), and `makeRaceRecipe(race, traits)` expands it into plain recipe JSON.
 
 ### Outfits and eras
 

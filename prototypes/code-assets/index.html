@@ -1854,7 +1854,7 @@ function tickAnims(obj, t) {
 }
 
 /* ============================================================================================
-   4. THE WANDERERS: the one toki race, as a data template (rig numbers + part lists with $trait
+   4. THE TOKI BODY: the one toki race, as a data template (rig numbers + part lists with $trait
    colour tokens). makeRaceRecipe(raceId, traits) expands it into plain recipe JSON for buildFromRecipe().
    Proportions belong to the race; individuals differ through traits: skin, hair style and colour,
    beard, a little height and build, the outfit of their era and whatever they are holding.
@@ -1870,8 +1870,8 @@ function tickAnims(obj, t) {
 const HAIR_CAP = [[0, 0.266], [0.107, 0.253], [0.2, 0.194], [0.264, 0.098], [0.281, 0.011], [0.274, -0.032], [0.248, -0.045]];
 
 const RACES = {
-  wanderer: {
-    name: 'Wanderers', blurb: 'Grounded little humans, two and a half heads tall, with steady legs, capable hands and expressive brows.',
+  toki: {
+    name: 'Tokis', blurb: 'Grounded little humans, two and a half heads tall, with steady legs, capable hands and expressive brows.',
     rig: {
       hip: [0.08, 0.36], leg: { r: 0.058 }, foot: { r: 0.066, scale: [1, 0.62, 1.4], z: 0.035 },
       torso: { profile: [[0, 0.28], [0.1, 0.285], [0.16, 0.33], [0.17, 0.42], [0.15, 0.52], [0.155, 0.6], [0.14, 0.67], [0.08, 0.72], [0, 0.73]], z: 0.8 },
@@ -1941,7 +1941,7 @@ const RACES = {
     height: [0.93, 1.07], build: [0.92, 1.1],
   },
 };
-const RACE_ID = 'wanderer';
+const RACE_ID = 'toki';
 const CORE_PIVOTS = ['root', 'body', 'head', 'eyes', 'armL', 'armR', 'legL', 'legR'];
 const OUTFITS = {
   castaway: { era: 'castaway', label: 'castaway loincloth' },
@@ -3164,7 +3164,7 @@ const LAB_EXAMPLES = [
   ['Round stone house', () => RECIPES.houseStone],
   ['Outrigger dugout', () => RECIPES.sailboat],
   ['Shell-and-steam engine', () => RECIPES.engine],
-  ['Wanderer with an axe (template output)', () => makeRaceRecipe(RACE_ID, { ...rollTraits(RACE_ID, 'Lab toki'), name: 'Lab toki', outfit: 'bronze', props: [prop('toolAxe', 'handR')] })],
+  ['Toki with an axe (template output)', () => makeRaceRecipe(RACE_ID, { ...rollTraits(RACE_ID, 'Lab toki'), name: 'Lab toki', outfit: 'bronze', props: [prop('toolAxe', 'handR')] })],
 ];
 const labText = $('lab-text'), labStatus = $('lab-status'), labSelect = $('lab-examples');
 LAB_EXAMPLES.forEach(([label], i) => { const o = document.createElement('option'); o.value = i; o.textContent = 'Example: ' + label; labSelect.append(o); });
