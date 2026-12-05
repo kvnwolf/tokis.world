@@ -1,0 +1,24 @@
+name: CI
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  gate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      # ponytail: no package.json yet. The Bun spike (Phase 0's first goal) replaces this
+      # with oven-sh/setup-bun@v2, `bun install --frozen-lockfile` and the gate from AGENTS.md.
+      - run: echo "No app yet; the gate arrives with the Bun spike."
