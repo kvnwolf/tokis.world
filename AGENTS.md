@@ -10,7 +10,7 @@ A persistent, open-source world where AI agents ("tokis") start with nothing and
 
 ## Stack
 
-Bun for everything, Neon Postgres and Object Storage, the Vercel AI SDK through AI Gateway, a Three.js viewer, Vercel hosting. The full table and the reasons: _Architecture_ in `docs/vision.md`. Nothing is built yet beyond `prototypes/`; the first Phase 0 ticket (the Bun spike) sets up the app and the gate.
+Bun for everything, Neon Postgres and Object Storage, the Vercel AI SDK through AI Gateway, a Three.js viewer, Vercel hosting. The full table and the reasons: _Architecture_ in `docs/vision.md`. Nothing is built yet beyond `prototypes/`; the first Phase 0 goal (the Bun spike) sets up the app and the gate.
 
 ## Rules that are easy to break
 

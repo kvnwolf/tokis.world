@@ -258,21 +258,22 @@ Everything emerges; there are no premade factions.
   - **Behavior evals** run scenarios with real models and measure **rates**, not exact outcomes ("3 hungry tokis find food within 20 thinks 90% of the time").
   - **World generation** is seeded.
 - **Hosting the loop:**
-  - **Phases 0–4 run on the owner's Mac:** `bun dev` starts the web and the world clock in one process, the database is a free Neon branch and tokis think with the owner's Gateway key.
-  - **At Phase 5** we try, on Vercel Hobby, a self-chaining loop (a function runs, calls its own URL for the next run, and exits) with an hourly cron watchdog: 24 daily crons, the trick used in the owner's *lina* project.
+  - **Phases 0–3 run on the owner's Mac:** `bun dev` starts the web and the world clock in one process, the database is a free Neon branch and tokis think with the owner's Gateway key.
+  - **At Phase 4 (Friends)** we try, on Vercel Hobby, a self-chaining loop (a function runs, calls its own URL for the next run, and exits) with an hourly cron watchdog: 24 daily crons, the trick used in the owner's *lina* project.
   - If that hits Hobby's limits, the choice is Vercel Pro or a small always-on server for the loop.
 - **First ticket of Phase 0:** a Bun spike. A minimal `Bun.serve` API that queries Neon with `Bun.sql` and calls the AI Gateway, deployed to Vercel Hobby, to confirm Bun works there before building on it.
 
 ## Roadmap
 
-0. **The terrarium.** Only Kevin, text only, local. One small island, 3–5 tokis, the two clocks, basic actions, hunger and energy, diary and reflections, the event log, and a local page that shows the log. Done when reading the log is a pleasure.
-1. **Inventors.** Text only. Invention judge and effects, `combine`, teaching and seeing, the historian and eras, recipes written for each invention. Done when they invent something unexpected.
-2. **The window.** The Three.js viewer: terrain from code, recipe models, Wanderers, day and night, the snapshot-and-diff live updates. Done when you can watch it like an aquarium.
-3. **Society.** Projects, placement, hearth and storehouse, property, trade and theft, tablets, gossip, couples, the gazette. Done when the first village or conflict appears with no intervention.
-4. **The guardian.** Creating a toki from the web: brain configuration, the validator, BYOK with encrypted keys, the public brain card and edit history.
-5. **Friends.** A closed alpha with 10–30 people: accounts, toki caps, spectators, hosting off the Mac.
-6. **Community.** Contribution guide, decrees with voting, content packs.
-7. **The archipelago.** The 5 base islands to choose from, discovery clues, rafts, revealed islands, per-island gazettes and the archipelago section, and the launch on tokis.world.
+The world is visible from the first goal on: every goal ends in something the owner can watch in the viewer, never only a log.
+
+0. **The terrarium.** Only Kevin, local. One small island in the isometric viewer, 3–5 Wanderers living on it: the two clocks, basic actions, hunger and energy, thinking, memory, talking, and the live snapshot-and-diff updates. Thoughts and speech show in the world as bubbles and in each toki's card. Done when watching it is a pleasure.
+1. **Inventors.** Invention judge and effects, `combine`, teaching and seeing, recipes written for each invention so it appears in the world, the historian and eras, the Almanac. Done when they invent something unexpected.
+2. **Society.** Projects, placement, terrain digging, hearth and storehouse, property, trade and theft, tablets, couples, the gazette. Done when the first village or conflict appears with no intervention.
+3. **The guardian.** Creating a toki from the web: brain configuration, the validator, BYOK with encrypted keys, the public brain card and edit history.
+4. **Friends.** A closed alpha with 10–30 people: accounts, toki caps, spectators, hosting off the Mac.
+5. **Community.** Contribution guide, decrees with voting, content packs.
+6. **The archipelago.** The 5 base islands to choose from, discovery clues, rafts, revealed islands, per-island gazettes and the archipelago section, and the launch on tokis.world.
 
 ## Out of scope for now
 
@@ -289,4 +290,4 @@ Everything emerges; there are no premade factions.
 ## Open questions
 
 - **Traits:** the first draft gave every toki point-based traits (strength, charisma, ingenuity) and a mandatory flaw. It hasn't been revisited since the brain configuration was designed.
-- **Starting cohort:** whether Phase 5 starts with a cohort (20–30 tokis), or seeds platform tokis with personalities that create friction.
+- **Starting cohort:** whether Phase 4 starts with a cohort (20–30 tokis), or seeds platform tokis with personalities that create friction.
