@@ -17,12 +17,12 @@ Bun for everything, Neon Postgres and Object Storage, the Vercel AI SDK through 
 - **The server is the referee.** Models only propose actions through tools; the server validates and applies them. World rules are deterministic code; a model never decides an outcome.
 - **Recipes are data.** A 3D model is a declarative JSON recipe validated before it is built (`DESIGN.md`, _Recipes_). Never evaluate model-written code, in the server or in a viewer's browser.
 - **Design:** read `DESIGN.md` before any visual work, and update it in the same change whenever a visual decision is made.
-- **Databases:** every git worktree gets its own Neon branch (`wt/<name>`): the `WorktreeCreate` hook forks it from `main` into the worktree's `.env.local`, and `.claude/hooks/neon-branch.sh create|delete` does it by hand. A worktree whose `.env.local` lacks `NEON_BRANCH` must not run against the database. The root checkout's `.env.local` targets `main`.
+- **Databases:** every git worktree gets its own Neon branch (`wt/<name>`): the `kvnwolf` plugin's `WorktreeCreate` hook forks it from `main` into the worktree's `.env.local`, removing the worktree deletes it, and `neon-branch.sh create|delete` (on the path while the plugin is enabled) does it by hand. A worktree whose `.env.local` lacks `NEON_BRANCH` must not run against the database. The root checkout's `.env.local` targets `main`.
 
 ## Conventions
 
 - **Commits:** semantic (`feat:`, `fix:`, `docs:`, `chore:`…), English, imperative, lowercase subject.
-- **Workflow:** `/work` drives a goal from grilling to merge; `/continue-roadmap` takes the next goal off the roadmap issue. PRs are squash-merged after Greptile reaches 5/5.
+- **Workflow:** the [`kvnwolf` plugin](https://github.com/kvnwolf/harness) (enabled in `.claude/settings.json`; once per clone: `claude plugin install kvnwolf@harness --scope project`): `/kvnwolf:work` drives a goal from grilling to merge; `/kvnwolf:continue-roadmap` takes the next goal off the roadmap issue. PRs are squash-merged after Greptile reaches 5/5.
 - **Prototypes** live in `prototypes/` as self-contained pages; serve the folder over http to view them.
 
 ## Agent skills
